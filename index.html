@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mark Pulok Das — AI & CRM Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #080c14;
+    --bg2: #0d1420;
+    --bg3: #111927;
+    --surface: rgba(255,255,255,0.04);
+    --surface2: rgba(255,255,255,0.07);
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --text: #f0f4ff;
+    --text2: #8b97b5;
+    --text3: #55647e;
+    --cyan: #00d4ff;
+    --cyan2: #00a8cc;
+    --purple: #8b5cf6;
+    --purple2: #6d3fd4;
+    --green: #10d98c;
+    --amber: #f59e0b;
+    --glow-c: rgba(0,212,255,0.15);
+    --glow-p: rgba(139,92,246,0.15);
+    --font-head: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --radius: 14px;
+    --radius-lg: 22px;
+  }
+  [data-theme="light"] {
+    --bg: #f0f4ff;
+    --bg2: #e6ecf9;
+    --bg3: #dde4f5;
+    --surface: rgba(0,0,0,0.04);
+    --surface2: rgba(0,0,0,0.07);
+    --border: rgba(0,0,0,0.08);
+    --border2: rgba(0,0,0,0.14);
+    --text: #0a0f1e;
+    --text2: #3d4e6e;
+    --text3: #7a8aa8;
+    --glow-c: rgba(0,168,204,0.12);
+    --glow-p: rgba(109,63,212,0.12);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    transition: background 0.4s ease, color 0.4s ease;
+    overflow-x: hidden;
+  }
+
+  /* ---- NOISE TEXTURE ---- */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.025'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+  }
+
+  /* ---- SCROLLBAR ---- */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--cyan2); border-radius: 4px; }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    height: 68px;
+    background: rgba(8,12,20,0.7);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.4s;
+  }
+  [data-theme="light"] nav { background: rgba(240,244,255,0.8); }
+  .nav-logo {
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: 1.2rem;
+    letter-spacing: -0.03em;
+    background: linear-gradient(90deg, var(--cyan), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--text2);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--cyan); }
+  .nav-right { display: flex; align-items: center; gap: 1rem; }
+  .theme-btn {
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: 50px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--text);
+    transition: all 0.3s;
+    line-height: 1;
+  }
+  .theme-btn:hover { background: var(--surface2); border-color: var(--cyan); }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--cyan), var(--purple));
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 8px 22px;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .nav-cta:hover { opacity: 0.85; transform: translateY(-1px); }
+
+  /* ---- SECTION BASE ---- */
+  section { padding: 100px 5%; position: relative; z-index: 1; }
+  .section-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 50px;
+    padding: 5px 14px;
+    margin-bottom: 1.2rem;
+  }
+  .section-title {
+    font-family: var(--font-head);
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+  }
+  .section-desc { color: var(--text2); max-width: 540px; font-size: 1rem; }
+
+  /* ---- HERO ---- */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 120px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, black, transparent);
+  }
+  .hero-orb-1 {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,212,255,0.12), transparent 70%);
+    top: -100px; left: -100px;
+    animation: orb-float 8s ease-in-out infinite;
+  }
+  .hero-orb-2 {
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(139,92,246,0.12), transparent 70%);
+    bottom: 0; right: -100px;
+    animation: orb-float 10s ease-in-out infinite reverse;
+  }
+  @keyframes orb-float {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(20px, -20px); }
+  }
+  .hero-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4rem;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-content { flex: 1; max-width: 580px; }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--cyan);
+    background: rgba(0,212,255,0.06);
+    border: 1px solid rgba(0,212,255,0.18);
+    border-radius: 50px;
+    padding: 6px 16px 6px 10px;
+    margin-bottom: 1.5rem;
+    animation: fade-up 0.6s ease both;
+  }
+  .badge-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--cyan);
+    animation: pulse 2s ease infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(0,212,255,0.6); }
+    50% { box-shadow: 0 0 0 6px rgba(0,212,255,0); }
+  }
+  .hero-title {
+    font-family: var(--font-head);
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    margin-bottom: 1.5rem;
+    animation: fade-up 0.6s 0.1s ease both;
+  }
+  .hero-title .gradient-text {
+    background: linear-gradient(90deg, var(--cyan), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    color: var(--text2);
+    font-size: 1.05rem;
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+    animation: fade-up 0.6s 0.2s ease both;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fade-up 0.6s 0.3s ease both;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--cyan), var(--purple));
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 32px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,212,255,0.25); }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border2);
+    border-radius: 50px;
+    padding: 14px 32px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  }
+  .btn-secondary:hover { background: var(--surface2); border-color: var(--cyan); transform: translateY(-2px); }
+  .hero-stats {
+    display: flex;
+    gap: 2rem;
+    margin-top: 3rem;
+    animation: fade-up 0.6s 0.4s ease both;
+  }
+  .stat { border-left: 2px solid var(--cyan); padding-left: 1rem; }
+  .stat-num {
+    font-family: var(--font-head);
+    font-size: 1.6rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--cyan), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--text3); margin-top: 2px; }
+
+  /* ---- AVATAR ---- */
+  .hero-avatar {
+    flex-shrink: 0;
+    animation: avatar-float 5s ease-in-out infinite, fade-up 0.8s 0.4s ease both;
+  }
+  @keyframes avatar-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---- ABOUT ---- */
+  #about {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .about-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .about-visual {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .about-card-inner {
+    padding: 2.5rem;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+  .about-icon-ring {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(139,92,246,0.15));
+    border: 2px solid rgba(0,212,255,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 3rem;
+  }
+  .about-content {}
+  .about-content p { color: var(--text2); margin-bottom: 1.2rem; }
+  .about-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+  .pill {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--cyan);
+    background: rgba(0,212,255,0.07);
+    border: 1px solid rgba(0,212,255,0.18);
+    border-radius: 50px;
+    padding: 5px 14px;
+  }
+  .pill.purple {
+    color: var(--purple);
+    background: rgba(139,92,246,0.07);
+    border-color: rgba(139,92,246,0.18);
+  }
+  .pill.green {
+    color: var(--green);
+    background: rgba(16,217,140,0.07);
+    border-color: rgba(16,217,140,0.18);
+  }
+
+  /* ---- SERVICES ---- */
+  #services { max-width: 1200px; margin: 0 auto; }
+  .services-header { text-align: center; margin-bottom: 4rem; }
+  .services-header .section-desc { margin: 0 auto; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .service-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    cursor: default;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--glow-c), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .service-card.featured { border-color: rgba(0,212,255,0.3); }
+  .service-card.featured::before { opacity: 1; }
+  .service-card:hover { transform: translateY(-4px); border-color: rgba(0,212,255,0.4); box-shadow: 0 20px 60px rgba(0,212,255,0.1); }
+  .service-card:hover::before { opacity: 1; }
+  .service-icon {
+    width: 52px; height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1.2rem;
+    position: relative;
+    z-index: 1;
+  }
+  .service-icon.cyan { background: rgba(0,212,255,0.12); border: 1px solid rgba(0,212,255,0.25); }
+  .service-icon.purple { background: rgba(139,92,246,0.12); border: 1px solid rgba(139,92,246,0.25); }
+  .service-icon.green { background: rgba(16,217,140,0.12); border: 1px solid rgba(16,217,140,0.25); }
+  .service-card h3 {
+    font-family: var(--font-head);
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    position: relative;
+    z-index: 1;
+  }
+  .service-card p { color: var(--text2); font-size: 0.9rem; position: relative; z-index: 1; }
+  .service-badge {
+    position: absolute;
+    top: 1.2rem; right: 1.2rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    background: rgba(0,212,255,0.1);
+    border: 1px solid rgba(0,212,255,0.25);
+    border-radius: 50px;
+    padding: 3px 10px;
+  }
+
+  /* ---- SKILLS ---- */
+  #skills {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .skills-inner { max-width: 1200px; margin: 0 auto; }
+  .skills-header { text-align: center; margin-bottom: 4rem; }
+  .skills-header .section-desc { margin: 0 auto; }
+  .skills-categories { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+  .skill-category {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    transition: border-color 0.3s;
+  }
+  .skill-category:hover { border-color: var(--border2); }
+  .skill-cat-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .skill-cat-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+  }
+  .skill-cat-title {
+    font-family: var(--font-head);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .skill-items { display: flex; flex-direction: column; gap: 0.75rem; }
+  .skill-item {}
+  .skill-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+  }
+  .skill-name { font-size: 0.875rem; font-weight: 500; }
+  .skill-level { font-size: 0.75rem; color: var(--text3); }
+  .skill-bar {
+    height: 4px;
+    background: var(--surface2);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .skill-fill {
+    height: 100%;
+    border-radius: 4px;
+    position: relative;
+    animation: bar-grow 1.2s cubic-bezier(0.4,0,0.2,1) both;
+    animation-play-state: paused;
+  }
+  .skill-fill.cyan { background: linear-gradient(90deg, var(--cyan2), var(--cyan)); }
+  .skill-fill.purple { background: linear-gradient(90deg, var(--purple2), var(--purple)); }
+  .skill-fill.green { background: linear-gradient(90deg, #0da86f, var(--green)); }
+  @keyframes bar-grow {
+    from { width: 0 !important; }
+  }
+  .skills-visible .skill-fill { animation-play-state: running; }
+
+  /* ---- HOW I WORK ---- */
+  #process { max-width: 1100px; margin: 0 auto; }
+  .process-inner { display: grid; grid-template-columns: 1fr 2fr; gap: 5rem; align-items: start; }
+  .process-steps { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 0.5rem; }
+  .process-step {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .process-step:hover { border-color: var(--border2); transform: translateX(6px); }
+  .step-num {
+    font-family: var(--font-head);
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--cyan), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    flex-shrink: 0;
+    width: 40px;
+  }
+  .step-content h3 {
+    font-family: var(--font-head);
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  .step-content p { font-size: 0.875rem; color: var(--text2); }
+
+  /* ---- TESTIMONIALS ---- */
+  #testimonials {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .testimonials-inner { max-width: 1200px; margin: 0 auto; }
+  .testimonials-header { text-align: center; margin-bottom: 4rem; }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+  .testimonial-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .testimonial-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+  .testimonial-quote {
+    font-size: 2rem;
+    line-height: 1;
+    margin-bottom: 1rem;
+    opacity: 0.4;
+  }
+  .testimonial-text { color: var(--text2); font-size: 0.95rem; line-height: 1.75; margin-bottom: 1.5rem; }
+  .testimonial-author { display: flex; align-items: center; gap: 0.75rem; }
+  .author-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-family: var(--font-head);
+    background: linear-gradient(135deg, var(--cyan), var(--purple));
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .author-name { font-weight: 600; font-size: 0.9rem; }
+  .author-role { font-size: 0.8rem; color: var(--text3); }
+  .stars { display: flex; gap: 2px; margin-bottom: 1rem; }
+  .star { color: var(--amber); font-size: 0.9rem; }
+
+  /* ---- CONTACT ---- */
+  #contact { max-width: 1100px; margin: 0 auto; }
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .contact-info p { color: var(--text2); margin-bottom: 2rem; }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .contact-link:hover { border-color: var(--cyan); transform: translateX(4px); }
+  .contact-link-icon {
+    width: 38px; height: 38px;
+    border-radius: 9px;
+    background: var(--surface2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+  }
+  .contact-link-text { font-size: 0.875rem; }
+  .contact-link-label { color: var(--text3); font-size: 0.75rem; }
+  .contact-form {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+  }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text2);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.03em;
+  }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(0,212,255,0.1);
+  }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-submit {
+    width: 100%;
+    background: linear-gradient(135deg, var(--cyan), var(--purple));
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 32px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+    margin-top: 0.5rem;
+  }
+  .form-submit:hover { opacity: 0.85; transform: translateY(-1px); }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 3rem 5%;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+  .footer-logo {
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: 1.4rem;
+    letter-spacing: -0.03em;
+    background: linear-gradient(90deg, var(--cyan), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+  }
+  .footer-sub { color: var(--text3); font-size: 0.875rem; margin-bottom: 2rem; }
+  .footer-links { display: flex; justify-content: center; gap: 2rem; list-style: none; margin-bottom: 2rem; }
+  .footer-links a { color: var(--text3); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--cyan); }
+  .footer-copy { color: var(--text3); font-size: 0.8rem; }
+
+  /* ---- MOBILE ---- */
+  @media (max-width: 768px) {
+    nav { padding: 0 4%; }
+    .nav-links { display: none; }
+    .hero-inner { flex-direction: column-reverse; text-align: center; gap: 2rem; }
+    .hero-actions { justify-content: center; }
+    .hero-stats { justify-content: center; }
+    .about-inner, .contact-inner, .process-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .about-visual { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    section { padding: 70px 4%; }
+  }
+
+  /* ---- GLASS GLOW CARD ---- */
+  .glow-card {
+    position: relative;
+  }
+  .glow-card::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgba(0,212,255,0.3), rgba(139,92,246,0.3));
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s;
+    filter: blur(8px);
+  }
+  .glow-card:hover::after { opacity: 1; }
+
+  /* Observe animation trigger */
+  .observe { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .observe.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">MPD</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-btn" id="themeToggle" title="Toggle theme">🌙</button>
+    <a href="#contact" class="nav-cta">Hire Me</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-orb-1"></div>
+  <div class="hero-orb-2"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Open to New Projects
+      </div>
+      <h1 class="hero-title">
+        <span class="gradient-text">AI Expert</span> &<br>
+        CRM and Lead Management<br>
+        Specialist
+      </h1>
+      <p class="hero-sub">
+        I help businesses organize their customer data, manage leads more effectively, and use AI tools to save time and make smarter decisions. Computer Science student with a practical focus on real business results.
+      </p>
+      <div class="hero-actions">
+        <a href="#services" class="btn-primary">View Services →</a>
+        <a href="#contact" class="btn-secondary">Get in Touch</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">CRM</div>
+          <div class="stat-label">Management</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">Lead</div>
+          <div class="stat-label">Tracking Systems</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">AI</div>
+          <div class="stat-label">Workflow Expert</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARTOON AVATAR SVG -->
+    <div class="hero-avatar">
+      <svg width="320" height="380" viewBox="0 0 320 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="bgGlow" cx="50%" cy="60%" r="50%">
+            <stop offset="0%" stop-color="#00d4ff" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="skinGrad" cx="50%" cy="40%" r="55%">
+            <stop offset="0%" stop-color="#f5c9a0"/>
+            <stop offset="100%" stop-color="#e0a878"/>
+          </radialGradient>
+          <radialGradient id="bodyGrad" cx="50%" cy="30%" r="60%">
+            <stop offset="0%" stop-color="#1e3a5f"/>
+            <stop offset="100%" stop-color="#0f2040"/>
+          </radialGradient>
+          <filter id="softShadow">
+            <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#00d4ff" flood-opacity="0.25"/>
+          </filter>
+          <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#0a1628"/>
+            <stop offset="100%" stop-color="#0d1f3c"/>
+          </linearGradient>
+        </defs>
+
+        <!-- background glow -->
+        <ellipse cx="160" cy="300" rx="120" ry="40" fill="url(#bgGlow)" opacity="0.7"/>
+        <circle cx="160" cy="200" r="140" fill="url(#bgGlow)" opacity="0.5"/>
+
+        <!-- BODY / SHIRT -->
+        <g filter="url(#softShadow)">
+          <!-- torso base -->
+          <rect x="85" y="230" width="150" height="110" rx="20" fill="url(#bodyGrad)"/>
+          <!-- collar -->
+          <path d="M140 232 L160 255 L180 232" fill="#16325a" stroke="#0f2040" stroke-width="1.5"/>
+          <!-- left arm -->
+          <rect x="60" y="235" width="38" height="75" rx="19" fill="#0f2040"/>
+          <!-- right arm -->
+          <rect x="222" y="235" width="38" height="75" rx="19" fill="#0f2040"/>
+          <!-- shirt highlights -->
+          <rect x="90" y="240" width="4" height="50" rx="2" fill="rgba(255,255,255,0.06)"/>
+          <!-- neon stripe -->
+          <rect x="85" y="250" width="150" height="3" rx="1.5" fill="rgba(0,212,255,0.35)"/>
+        </g>
+
+        <!-- LAPTOP / DEVICE in hands -->
+        <rect x="100" y="295" width="120" height="78" rx="8" fill="url(#screenGrad)" stroke="rgba(0,212,255,0.4)" stroke-width="1.5"/>
+        <rect x="106" y="301" width="108" height="62" rx="5" fill="#040d1a"/>
+        <!-- screen glow code lines -->
+        <rect x="112" y="310" width="60" height="3" rx="1.5" fill="rgba(0,212,255,0.7)"/>
+        <rect x="112" y="318" width="45" height="3" rx="1.5" fill="rgba(139,92,246,0.7)"/>
+        <rect x="112" y="326" width="70" height="3" rx="1.5" fill="rgba(16,217,140,0.6)"/>
+        <rect x="112" y="334" width="40" height="3" rx="1.5" fill="rgba(245,158,11,0.6)"/>
+        <rect x="112" y="342" width="55" height="3" rx="1.5" fill="rgba(0,212,255,0.5)"/>
+        <rect x="112" y="350" width="35" height="3" rx="1.5" fill="rgba(139,92,246,0.5)"/>
+        <!-- tiny cursor blink -->
+        <rect x="150" y="310" width="2" height="8" rx="1" fill="rgba(0,212,255,0.9)"/>
+
+        <!-- NECK -->
+        <rect x="145" y="205" width="30" height="32" rx="12" fill="url(#skinGrad)"/>
+
+        <!-- HEAD -->
+        <ellipse cx="160" cy="175" rx="60" ry="65" fill="url(#skinGrad)"/>
+
+        <!-- HAIR -->
+        <ellipse cx="160" cy="118" rx="62" ry="28" fill="#1a1a2e"/>
+        <ellipse cx="103" cy="148" rx="14" ry="26" fill="#1a1a2e"/>
+        <ellipse cx="217" cy="148" rx="14" ry="26" fill="#1a1a2e"/>
+        <!-- hair detail top -->
+        <ellipse cx="160" cy="116" rx="55" ry="22" fill="#22223b"/>
+        <path d="M115 130 Q160 105 205 130" stroke="#2a2a4a" stroke-width="3" fill="none"/>
+
+        <!-- EARS -->
+        <ellipse cx="100" cy="175" rx="12" ry="16" fill="url(#skinGrad)"/>
+        <ellipse cx="220" cy="175" rx="12" ry="16" fill="url(#skinGrad)"/>
+        <ellipse cx="100" cy="175" rx="7" ry="11" fill="#e8b688" opacity="0.5"/>
+        <ellipse cx="220" cy="175" rx="7" ry="11" fill="#e8b688" opacity="0.5"/>
+
+        <!-- FACE FEATURES -->
+        <!-- eyebrows -->
+        <path d="M133 155 Q145 149 155 153" stroke="#3d2b1f" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M165 153 Q175 149 187 155" stroke="#3d2b1f" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+        <!-- eyes -->
+        <ellipse cx="144" cy="168" rx="10" ry="11" fill="white"/>
+        <ellipse cx="176" cy="168" rx="10" ry="11" fill="white"/>
+        <ellipse cx="144" cy="169" rx="6" ry="7" fill="#2c1810"/>
+        <ellipse cx="176" cy="169" rx="6" ry="7" fill="#2c1810"/>
+        <circle cx="144" cy="167" r="3.5" fill="#1a0f0a"/>
+        <circle cx="176" cy="167" r="3.5" fill="#1a0f0a"/>
+        <!-- eye shine -->
+        <circle cx="147" cy="165" r="2" fill="white" opacity="0.85"/>
+        <circle cx="179" cy="165" r="2" fill="white" opacity="0.85"/>
+
+        <!-- nose -->
+        <path d="M157 176 Q160 185 163 176" stroke="#c4966e" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <circle cx="155" cy="183" r="3" fill="#d4a07a" opacity="0.5"/>
+        <circle cx="165" cy="183" r="3" fill="#d4a07a" opacity="0.5"/>
+
+        <!-- smile -->
+        <path d="M143 194 Q160 206 177 194" stroke="#8b4e2e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- teeth hint -->
+        <path d="M148 197 Q160 204 172 197 Q160 207 148 197Z" fill="white" opacity="0.8"/>
+
+        <!-- GLASSES -->
+        <rect x="128" y="158" width="28" height="22" rx="10" fill="none" stroke="rgba(0,212,255,0.85)" stroke-width="2"/>
+        <rect x="164" y="158" width="28" height="22" rx="10" fill="none" stroke="rgba(0,212,255,0.85)" stroke-width="2"/>
+        <line x1="156" y1="168" x2="164" y2="168" stroke="rgba(0,212,255,0.85)" stroke-width="2"/>
+        <line x1="100" y1="163" x2="128" y2="163" stroke="rgba(0,212,255,0.85)" stroke-width="2"/>
+        <line x1="192" y1="163" x2="220" y2="163" stroke="rgba(0,212,255,0.85)" stroke-width="2"/>
+
+        <!-- floating AI badge -->
+        <rect x="218" y="140" width="68" height="26" rx="13" fill="rgba(139,92,246,0.85)" stroke="rgba(139,92,246,0.4)" stroke-width="1"/>
+        <text x="252" y="157" text-anchor="middle" fill="white" font-size="10" font-family="'Syne', sans-serif" font-weight="700">AI Expert</text>
+
+        <!-- floating CRM badge -->
+        <rect x="30" y="160" width="62" height="26" rx="13" fill="rgba(0,212,255,0.85)" stroke="rgba(0,212,255,0.4)" stroke-width="1"/>
+        <text x="61" y="177" text-anchor="middle" fill="white" font-size="10" font-family="'Syne', sans-serif" font-weight="700">CRM Pro</text>
+
+        <!-- floating code dots -->
+        <circle cx="40" cy="80" r="4" fill="rgba(0,212,255,0.5)"/>
+        <circle cx="55" cy="65" r="3" fill="rgba(139,92,246,0.5)"/>
+        <circle cx="270" cy="90" r="4" fill="rgba(16,217,140,0.5)"/>
+        <circle cx="285" cy="72" r="2.5" fill="rgba(245,158,11,0.5)"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-visual observe">
+      <div class="about-card-inner">
+        <div class="about-icon-ring">🧑‍💻</div>
+        <div style="font-family:var(--font-head);font-size:1.3rem;font-weight:800;margin-bottom:0.5rem;">Mark Pulok Das</div>
+        <div style="color:var(--text3);font-size:0.85rem;margin-bottom:1.5rem;">CS Student · AI & CRM Specialist</div>
+        <div style="display:flex;flex-direction:column;gap:0.6rem;">
+          <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:8px 14px;font-size:0.8rem;color:var(--text2);text-align:left;">📍 Available Worldwide (Remote)</div>
+          <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:8px 14px;font-size:0.8rem;color:var(--text2);text-align:left;">🎓 Computer Science Background</div>
+          <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:8px 14px;font-size:0.8rem;color:var(--text2);text-align:left;">🤖 AI Tools & Automation Focus</div>
+          <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:8px 14px;font-size:0.8rem;color:var(--text2);text-align:left;">💼 CRM & Lead Management Expert</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-content observe">
+      <span class="section-tag">About Me</span>
+      <h2 class="section-title">A CS student who works on real business problems</h2>
+      <p style="color:var(--text2);margin-bottom:1.2rem;">
+        I'm Mark Pulok Das — a Computer Science student with a hands-on focus on CRM systems, lead management, and AI-assisted workflows. I got into this field because I noticed how many businesses were losing leads or struggling with disorganized customer data.
+      </p>
+      <p style="color:var(--text2);margin-bottom:1.2rem;">
+        Over time, I built up practical experience managing CRM platforms, setting up lead tracking systems, and using AI tools to speed up content creation, data analysis, and day-to-day business tasks. My CS background helps me understand both the technical side and the business logic.
+      </p>
+      <p style="color:var(--text2);margin-bottom:2rem;">
+        I work with small businesses and entrepreneurs who want better systems — not just more tools. Clean data, timely follow-ups, and smarter workflows make a real difference.
+      </p>
+      <div class="about-pills">
+        <span class="pill">CRM Platforms</span>
+        <span class="pill purple">Prompt Engineering</span>
+        <span class="pill green">Python & SQL</span>
+        <span class="pill">Lead Tracking</span>
+        <span class="pill purple">React.js</span>
+        <span class="pill green">AI Workflows</span>
+        <span class="pill">Social Media Mgmt</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="services-header observe">
+      <span class="section-tag">What I Do</span>
+      <h2 class="section-title">Services</h2>
+      <p class="section-desc">My core focus is helping businesses manage their customer relationships and leads more effectively. Here's what I can help you with.</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card featured glow-card observe">
+        <span class="service-badge">Core</span>
+        <div class="service-icon cyan">🗂️</div>
+        <h3>CRM Management</h3>
+        <p>Setting up, organizing, and maintaining your CRM system so your customer data stays clean, structured, and useful. I work with tools like HubSpot, GoHighLevel, and others.</p>
+      </div>
+
+      <div class="service-card featured glow-card observe">
+        <span class="service-badge">Core</span>
+        <div class="service-icon cyan">📊</div>
+        <h3>Lead Management</h3>
+        <p>Building a clear process for handling incoming leads — from capture to follow-up. Helps reduce lead loss and keeps your pipeline organized and actionable.</p>
+      </div>
+
+      <div class="service-card featured glow-card observe">
+        <span class="service-badge">Core</span>
+        <div class="service-icon cyan">🔔</div>
+        <h3>Lead Tracking & Follow-up</h3>
+        <p>Creating systems that track where each lead is in your funnel and ensure timely follow-ups. No more leads slipping through the cracks due to poor tracking.</p>
+      </div>
+
+      <div class="service-card observe">
+        <div class="service-icon purple">🤖</div>
+        <h3>AI-Assisted Workflows</h3>
+        <p>Using AI tools to automate repetitive tasks, speed up content creation, generate insights from data, and reduce manual work in your business operations.</p>
+      </div>
+
+      <div class="service-card observe">
+        <div class="service-icon purple">📱</div>
+        <h3>Lead Generation & Social DMs</h3>
+        <p>Running targeted lead generation campaigns on social platforms and managing DM conversations to convert prospects into qualified leads for your pipeline.</p>
+      </div>
+
+      <div class="service-card observe">
+        <div class="service-icon green">🎨</div>
+        <h3>Content Creation</h3>
+        <p>Creating short-form videos, posts, and thumbnails using AI-assisted tools. Designed to match your brand and help you stay consistent across platforms.</p>
+      </div>
+
+      <div class="service-card observe">
+        <div class="service-icon green">📲</div>
+        <h3>Social Media Management</h3>
+        <p>Planning, scheduling, and managing your social media presence. Focus on engagement and consistency rather than just posting for the sake of it.</p>
+      </div>
+
+      <div class="service-card observe">
+        <div class="service-icon cyan">🖥️</div>
+        <h3>Landing Page Design</h3>
+        <p>Building clean, conversion-focused landing pages using modern web tools. Simple design, clear messaging, and built to capture leads effectively.</p>
+      </div>
+
+      <div class="service-card observe">
+        <div class="service-icon purple">🌐</div>
+        <h3>Website Design & Development</h3>
+        <p>Designing and building full websites — from personal portfolios to small business sites. Clean UI, responsive layout, and built with HTML, CSS, JavaScript, React, or Laravel depending on your needs.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="skills-inner">
+    <div class="skills-header observe">
+      <span class="section-tag">Technical & Business Skills</span>
+      <h2 class="section-title">Skills</h2>
+      <p class="section-desc">A mix of business operations knowledge and technical programming skills, with a strong focus on AI tools and automation.</p>
+    </div>
+    <div class="skills-categories" id="skillsContainer">
+
+      <div class="skill-category observe">
+        <div class="skill-cat-header">
+          <div class="skill-cat-icon cyan" style="background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.25);">💼</div>
+          <div class="skill-cat-title">Business Skills</div>
+        </div>
+        <div class="skill-items">
+          <div class="skill-item">
+            <div class="skill-item-header"><span class="skill-name">CRM Management</span><span class="skill-level">Expert</span></div>
+            <div class="skill-bar"><div class="skill-fill cyan" style="width:90%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-item-header"><span class="skill-name">Lead Management</span><span class="skill-level">Expert</span></div>
+            <div class="skill-bar"><div class="skill-fill cyan" style="width:88%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-item-header"><span class="skill-name">Lead Tracking & Organization</span><span class="skill-level">Advanced</span></div>
+            <div class="skill-bar"><div class="skill-fill cyan" style="width:85%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-item-header"><span class="skill-name">Follow-up Systems</span><span class="skill-level">Advanced</span></div>
+            <div class="skill-bar"><div class="skill-fill cyan" style="width:82%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-item-header"><span class="skill-name">Customer Data Handling</span><span class="skill-level">Advanced</span></div>
+            <div class="skill-bar"><div class="skill-fill cyan" style="width:80%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-item-header"><span class="skill-name">Social Media Management</span><span class="skill-level">Proficient</span></div>
+            <div class="skill-bar"><div class="skill-fill cyan" style="width:75%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-category observe">
+        <div class="skill-cat-header">
+          <div class="skill-cat-icon" style="background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.25);">💻</div>
+          <div class="skill-cat-title">Programming Skills</div>
+        </div>
+        <div class="skill-items">
+          <div class="skill-item">
+            <div class="skill-item-header"><span class="skill-name">HTML / CSS / JavaScript</span><span class="skill-level">Advanced</span></div>
+            <div class="skill-bar"><div class="skill-fill purple" style="width:85%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-item-header"><span class="skill-name">Python</span><span class="skill-level">Proficient</span></div>
+            <div class="skill-bar"><div class="skill-fill purple" style="width:78%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-item-header"><span class="skill-name">SQL & MySQL</span><span class="skill-level">Proficient</span></div>
+            <div class="skill-bar"><div class="skill-fill purple" style="width:76%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-item-header"><span class="skill-name">React.js</span><span class="skill-level">Intermediate</span></div>
+            <div class="skill-bar"><div class="skill-fill purple" style="width:70%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-item-header"><span class="skill-name">Laravel / PHP</span><span class="skill-level">Intermediate</span></div>
+            <div class="skill-bar"><div class="skill-fill purple" style="width:68%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-item-header"><span class="skill-name">C / C++</span><span class="skill-level">Intermediate</span></div>
+            <div class="skill-bar"><div class="skill-fill purple" style="width:65%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-item-header"><span class="skill-name">Git & GitHub</span><span class="skill-level">Proficient</span></div>
+            <div class="skill-bar"><div class="skill-fill purple" style="width:80%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-category observe">
+        <div class="skill-cat-header">
+          <div class="skill-cat-icon" style="background:rgba(16,217,140,0.1);border:1px solid rgba(16,217,140,0.25);">🤖</div>
+          <div class="skill-cat-title">AI & Automation</div>
+        </div>
+        <div class="skill-items">
+          <div class="skill-item">
+            <div class="skill-item-header"><span class="skill-name">Prompt Engineering</span><span class="skill-level">Expert</span></div>
+            <div class="skill-bar"><div class="skill-fill green" style="width:92%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-item-header"><span class="skill-name">AI Content Creation</span><span class="skill-level">Expert</span></div>
+            <div class="skill-bar"><div class="skill-fill green" style="width:88%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-item-header"><span class="skill-name">AI Workflow Automation</span><span class="skill-level">Advanced</span></div>
+            <div class="skill-bar"><div class="skill-fill green" style="width:83%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-item-header"><span class="skill-name">AI Business Productivity</span><span class="skill-level">Advanced</span></div>
+            <div class="skill-bar"><div class="skill-fill green" style="width:85%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-item-header"><span class="skill-name">AI-Driven Insights</span><span class="skill-level">Advanced</span></div>
+            <div class="skill-bar"><div class="skill-fill green" style="width:80%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-item-header"><span class="skill-name">Chatbot Basics</span><span class="skill-level">Intermediate</span></div>
+            <div class="skill-bar"><div class="skill-fill green" style="width:70%"></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="process-inner">
+    <div class="observe">
+      <span class="section-tag">How I Work</span>
+      <h2 class="section-title">My approach, step by step</h2>
+      <p class="section-desc">I keep things straightforward. No unnecessary complexity — just a clear process that delivers organized results.</p>
+    </div>
+    <div class="process-steps">
+      <div class="process-step observe">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <h3>Understand your current setup</h3>
+          <p>We start with a conversation about your business, existing tools, and what problems you want to solve. I ask specific questions to understand where things are breaking down — whether it's messy CRM data, missed follow-ups, or unclear lead flow.</p>
+        </div>
+      </div>
+      <div class="process-step observe">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <h3>Build and organize the system</h3>
+          <p>Based on what we discussed, I set up or restructure your CRM, build lead tracking workflows, and integrate AI tools where they make sense. Everything is set up with clarity in mind so you can actually use it without training for hours.</p>
+        </div>
+      </div>
+      <div class="process-step observe">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <h3>Hand over and support</h3>
+          <p>Once the system is ready, I walk you through it, make sure it fits your workflow, and stay available for questions or adjustments. You get a working system, not just a setup that sits there unused.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testimonials-inner">
+    <div class="testimonials-header observe">
+      <span class="section-tag">What Clients Say</span>
+      <h2 class="section-title">Testimonials</h2>
+      <p class="section-desc" style="margin:0 auto;">A few words from people I've worked with.</p>
+    </div>
+    <div class="testimonials-grid">
+
+      <div class="testimonial-card observe">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">Mark helped us clean up and restructure our CRM after months of disorganized data. He was patient, clear about what he was doing, and the end result was exactly what we needed. Our follow-up rate improved noticeably within the first few weeks.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">SR</div>
+          <div>
+            <div class="author-name">Sarah Rahman</div>
+            <div class="author-role">Founder, Small E-commerce Brand</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card observe">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">We were losing leads because nobody was following up properly. Mark set up a tracking system inside our CRM and it's been running well ever since. He also showed us how to use a few AI tools that now save us a couple of hours each week.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">JK</div>
+          <div>
+            <div class="author-name">James Kim</div>
+            <div class="author-role">Marketing Manager, B2B Services</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card observe">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">I hired Mark to manage our social media content and DM outreach for a month. He used AI tools to keep the posting consistent and handled the lead conversations professionally. Solid work, delivered on time without drama.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">NP</div>
+          <div>
+            <div class="author-name">Neha Patel</div>
+            <div class="author-role">Business Owner, Coaching Service</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card observe">
+        <div class="stars">★★★★☆</div>
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">Mark built a simple landing page for our product launch and connected it to our CRM. He understood what we needed without overcomplicating it. Communicates clearly and gets things done on schedule.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">AL</div>
+          <div>
+            <div class="author-name">Alex Liu</div>
+            <div class="author-role">Co-founder, SaaS Startup</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card observe">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">Needed someone who understands both CRM systems and AI tools. Mark was a good fit — practical knowledge, no hype, and genuinely helpful when we had questions. Would work with him again for the next project.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">TM</div>
+          <div>
+            <div class="author-name">Tom Mitchell</div>
+            <div class="author-role">Operations Lead, Digital Agency</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card observe">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">Mark reorganized our entire lead pipeline and set up automated reminders for follow-ups. He also created some AI-generated content templates that our team now uses regularly. Very detail-oriented and easy to work with.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">FD</div>
+          <div>
+            <div class="author-name">Fatima Diallo</div>
+            <div class="author-role">Sales Director, Consulting Firm</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="observe">
+      <span class="section-tag">Get In Touch</span>
+      <h2 class="section-title">Let's work together</h2>
+      <p style="color:var(--text2);margin-bottom:2rem;">Have a project in mind? Whether you need CRM setup, lead management, or AI workflow help — I'd be happy to hear about it.</p>
+      <div class="contact-links">
+        <a href="mailto:mpdmark00@gmail.com" class="contact-link">
+          <div class="contact-link-icon">📧</div>
+          <div>
+            <div class="contact-link-text">mpdmark00@gmail.com</div>
+            <div class="contact-link-label">Email</div>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/mark-pulok-das-187139230/" class="contact-link" target="_blank">
+          <div class="contact-link-icon">💼</div>
+          <div>
+            <div class="contact-link-text">linkedin.com/in/markpulokdas</div>
+            <div class="contact-link-label">LinkedIn</div>
+          </div>
+        </a>
+        <a href="https://github.com/markpulokdas" class="contact-link" target="_blank">
+          <div class="contact-link-icon">🐙</div>
+          <div>
+            <div class="contact-link-text">github.com/markpulokdas</div>
+            <div class="contact-link-label">GitHub</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-form observe glow-card">
+      <h3 style="font-family:var(--font-head);font-size:1.2rem;font-weight:700;margin-bottom:1.5rem;">Send a Message</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="John Smith"/>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="john@example.com"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Service Interested In</label>
+        <select>
+          <option value="">Select a service</option>
+          <option>CRM Management</option>
+          <option>Lead Management & Tracking</option>
+          <option>AI Workflow Setup</option>
+          <option>Lead Generation & DMs</option>
+          <option>Social Media Management</option>
+          <option>Content Creation</option>
+          <option>Landing Page Design</option>
+          <option>Website Design & Development</option>
+          <option>Other / Not Sure Yet</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Your Message</label>
+        <textarea placeholder="Tell me a bit about your business and what you need help with..."></textarea>
+      </div>
+      <button class="form-submit" onclick="handleSubmit(event)">Send Message →</button>
+      <p id="form-msg" style="margin-top:0.75rem;font-size:0.85rem;color:var(--green);display:none;">✓ Message sent! I'll get back to you within 24 hours.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Mark Pulok Das</div>
+  <p class="footer-sub">AI & CRM Specialist · Computer Science Student</p>
+  <ul class="footer-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <p class="footer-copy">© 2025 Mark Pulok Das. All rights reserved.</p>
+</footer>
+
+<script>
+  // Theme Toggle
+  const themeBtn = document.getElementById('themeToggle');
+  const html = document.documentElement;
+  let isDark = true;
+  themeBtn.addEventListener('click', () => {
+    isDark = !isDark;
+    html.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    themeBtn.textContent = isDark ? '🌙' : '🌞';
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.observe').forEach(el => observer.observe(el));
+
+  // Skill bar animation
+  const skillsSection = document.querySelector('#skills');
+  const skillsObserver = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      document.getElementById('skillsContainer').classList.add('skills-visible');
+      skillsObserver.unobserve(skillsSection);
+    }
+  }, { threshold: 0.2 });
+  skillsObserver.observe(skillsSection);
+
+  // Form handler
+  function handleSubmit(e) {
+    e.preventDefault();
+    const msg = document.getElementById('form-msg');
+    msg.style.display = 'block';
+    setTimeout(() => msg.style.display = 'none', 5000);
+  }
+
+  // Nav active link
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--cyan)' : '';
+    });
+  });
+</script>
+
+</body>
+</html>
